@@ -35,7 +35,7 @@ def receiver():
             st.rerun()
         if not r["claimed"]:
             code=st.session_state.individual_code
-            st.info("Introduce este código de un solo uso en Web Pad.")
+            st.info("Introduce este código de un solo uso en Web Pad. Caduca y no debes compartirlo.")
             st.code("-".join(code[i:i+4] for i in range(0,len(code),4)),language=None)
         else:
             st.success("Vínculo individual activo")
@@ -52,7 +52,7 @@ def receiver():
 
 def panel():
     st.markdown("### Enlace individual")
-    st.caption("RE GREYHOUND Enlace 1.3 · enlace privado por código; solo una llamada confirmada manualmente.")
+    st.caption("RE GREYHOUND Enlace 1.4 · enlace privado por código; solo una llamada confirmada manualmente.")
     with db_account() as db: link.setup(db)
     @st.fragment(run_every="4s")
     def controls():

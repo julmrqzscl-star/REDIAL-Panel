@@ -197,7 +197,7 @@ def sign_out():
 
 if pairing:
     if legacy_pairing:
-        st.warning("Este acceso pertenece al receptor anterior. Actualiza a RE GREYHOUND Enlace 1.3.")
+        st.warning("Este acceso pertenece al receptor anterior. Actualiza a RE GREYHOUND Enlace 1.4.")
         st.markdown("[Abrir receptor individual](?vista=enlace)")
     else:
         individual_ui.receiver()
@@ -210,7 +210,7 @@ menu = st.session_state.get("section","Web Pad")
 if menu not in pages: menu="Web Pad"
 with st.sidebar:
     st.markdown(brand,unsafe_allow_html=True)
-    st.caption("Panel 1.4 · APK 1.3")
+    st.caption("Panel 1.5 · APK 1.4")
     for page,icon in zip(pages,["desktop_windows","graphic_eq","contacts","smartphone"]):
         if st.button(page,icon=f":material/{icon}:",use_container_width=True,type="primary" if page==menu else "secondary"):
             st.session_state.section = page
@@ -222,7 +222,7 @@ with st.sidebar:
 if menu=="Web Pad":
     individual_ui.panel()
     with st.expander("Cómo funciona"):
-        st.write("Abre Enlace 1.3 en Android e inicia sesión en el mismo espacio de RE GREYHOUND. Introduce el código aquí. Solo se prepara un número autorizado; el teléfono decide si abre el marcador y tú confirmas la llamada.")
+        st.write("Abre Enlace 1.4 en Android e inicia sesión en el mismo espacio de RE GREYHOUND. Introduce el código aquí. Solo se prepara un número autorizado; el teléfono decide si abre el marcador y tú confirmas la llamada.")
         st.caption("La recepción del número no confirma una llamada ni la transmisión de un audio.")
 
 elif menu=="Narrador":
@@ -286,13 +286,14 @@ elif menu=="Contactos":
 
 
 elif menu=="Android":
-    st.subheader("RE GREYHOUND Enlace 1.3")
+    st.subheader("RE GREYHOUND Enlace 1.4")
     st.caption("Android 10 o superior · marcador manual")
-    apk=Path(__file__).with_name("RE-GREYHOUND-Enlace-v1.3.apk")
+    apk=Path(__file__).with_name("RE-GREYHOUND-Enlace-v1.4.apk")
     if apk.is_file():
         st.download_button("Descargar APK firmado",apk.read_bytes(),file_name=apk.name,mime="application/vnd.android.package-archive",type="primary")
     else:
-        st.info("El APK aún no está incluido en esta publicación. Usa el instalador 1.3 entregado por separado.")
+        st.info("El APK aún no está incluido en esta publicación. Usa el instalador 1.4 entregado por separado.")
+    st.link_button("Abrir receptor en navegador del teléfono", "https://redial-jeipi.streamlit.app/?vista=enlace")
     st.markdown("**Vinculación**")
-    st.markdown("1. Instala Enlace 1.3 y abre el receptor.\n2. Accede al mismo espacio de RE GREYHOUND.\n3. Introduce en Web Pad el código que aparece en tu teléfono.")
+    st.markdown("1. Instala Enlace 1.4 y abre el receptor.\n2. Accede al mismo espacio de RE GREYHOUND.\n3. Introduce en Web Pad el código que aparece en tu teléfono.")
     st.caption("La APK no coloca llamadas automáticas ni envía el audio del narrador a una llamada SIM.")
