@@ -52,7 +52,7 @@ def receiver():
 
 def panel():
     st.markdown("### Enlace individual")
-    st.caption("RE GREYHOUND Enlace 1.4 · enlace privado por código; solo una llamada confirmada manualmente.")
+    st.caption("RE GREYHOUND Enlace 1.5 · enlace privado por código; solo una llamada confirmada manualmente.")
     with db_account() as db: link.setup(db)
     @st.fragment(run_every="4s")
     def controls():
